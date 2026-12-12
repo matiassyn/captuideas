@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Captuideas</title>
+<meta name="description" content="Tu biblioteca personal de links, recetas, código y notas.">
+<meta name="theme-color" content="#2340ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Captuideas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#121528,#eef0fa);--mut:light-dark(#5b6078,#a3a9c2);--band:light-dark(#2340ff,#1a2a9e);--onband:#ffffff;--sun:#ffd23f;--card:light-dark(#f4f5fb,#171c30);--line:light-dark(#dfe2ee,#2a314c);--rec:light-dark(#e8590c,#ff8a4c);--cod:light-dark(#2340ff,#8fa0ff);--lnk:light-dark(#0a8f5a,#3fd496);--not:light-dark(#9a6b00,#ffd23f);--otr:light-dark(#7a4bd1,#b99cff);--link:light-dark(#2340ff,#8fa0ff)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip;margin:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.band{background:var(--band);color:var(--onband);padding:calc(env(safe-area-inset-top,0px) + 22px) max(5vw,16px,env(safe-area-inset-right,0px)) 20px max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.count{font-size:15px;opacity:.9}
+.main{padding:20px max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
+.grid{max-width:1240px;margin:0 auto;display:grid;gap:24px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}.cap{position:sticky;top:16px;align-self:start}}
+.cap,.login{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;border-top:6px solid var(--sun)}
+.login{max-width:440px;margin:0 auto}
+.cap h2,.login h2{font-size:20px;margin:0 0 10px;font-weight:800}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+textarea,input[type=text],input[type=search],input[type=email],input[type=password],select{width:100%;font:16px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--band);outline-offset:1px}
+.btn{font:600 16px Archivo,system-ui,sans-serif;border:0;border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer;background:var(--band);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px;padding:8px 12px;min-height:40px;border-radius:10px;cursor:pointer;font-family:inherit}
+.band .ghost{color:#fff;border-color:rgba(255,255,255,.5);font-size:13px;min-height:34px;padding:4px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.status{font-size:14px;color:var(--mut);min-height:20px;margin-top:8px}
+.offline{background:var(--sun);color:#121528;font-size:14px;padding:8px 12px;border-radius:10px;margin-bottom:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font:600 14px Archivo,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:12px}
+.item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px 20px;overflow:hidden}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--otr))}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.type{font-weight:800;color:var(--c);font-size:13px}
+.item h3{font-size:18px;line-height:1.25;margin:4px 0;font-weight:800;overflow-wrap:anywhere}
+.item p{margin:0 0 6px;font-size:15px;overflow-wrap:anywhere}
+.note{color:var(--mut);font-style:italic}
+.item a.url{font-size:14px;color:var(--link);overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.45 'JetBrains Mono',ui-monospace,monospace;margin:6px 0;max-height:260px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tag{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer;color:var(--ink);font-family:inherit}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acts .ghost{font-size:13px;padding:6px 10px;min-height:36px}
+.edit{display:grid;gap:6px;margin-top:8px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px 20px}
+.empty h3{margin:0 0 6px;font-size:20px}
+.empty ol{margin:8px 0 0;padding-left:20px;color:var(--mut)}
+.danger{color:#d0312d;border-color:#d0312d}
+@media(max-width:600px){.cap{padding:14px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap top"><h1>Captuideas</h1><span class="count" id="count">Cargando…</span><button class="ghost" id="outBtn" type="button" hidden>Salir</button></div></div>
+
+<div class="main" id="loginView" hidden>
+  <form class="login" id="loginForm">
+    <h2 id="loginTitle">Entrar</h2>
+    <p class="hint" id="loginHint">Tu biblioteca es privada. Entra con tu correo y tu contraseña.</p>
+    <label for="email">Correo</label>
+    <input type="email" id="email" autocomplete="username" required>
+    <label for="pass">Contraseña</label>
+    <input type="password" id="pass" autocomplete="current-password" minlength="8" required>
+    <div class="row"><button class="btn" id="loginBtn" type="submit">Entrar</button><button class="ghost" type="button" id="modeBtn">Es mi primera vez: crear cuenta</button></div>
+    <div class="status" id="loginStatus" role="status"></div>
+  </form>
+</div>
+
+<div class="main" id="appView" hidden><div class="grid">
+  <form class="cap" id="capForm">
+    <h2>Guardar algo</h2>
+    <label for="inText">Link, código o nota</label>
+    <textarea id="inText" placeholder="Pega aquí un link de Instagram o TikTok, un trozo de código o lo que quieras recordar"></textarea>
+    <label for="inNote">¿Qué es o por qué lo guardas? (opcional)</label>
+    <input type="text" id="inNote" placeholder="p. ej. pasta cremosa con limón, para el finde">
+    <div class="row"><button class="btn" id="saveBtn" type="submit">Guardar</button><button class="ghost" type="button" id="pasteBtn">Pegar</button><button class="ghost" type="button" id="clearBtn">Limpiar</button></div>
+    <p class="hint">Al guardar se le pone título, resumen y etiquetas automáticamente. No ve el vídeo, solo el texto, tu nota y lo público del link, así que una nota corta ayuda mucho.</p>
+    <div class="status" id="status" role="status"></div>
+  </form>
+  <section>
+    <div class="offline" id="offline" hidden>Sin conexión. Ves tu última copia; para guardar o editar hace falta internet.</div>
+    <div class="tools"><input type="search" id="q" placeholder="Buscar en todo lo guardado"><button class="ghost" id="expBtn" type="button">Exportar</button><button class="ghost" id="impBtn" type="button">Importar</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"></div>
+  </section>
+</div></div>
+
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
